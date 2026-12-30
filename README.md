@@ -1,5 +1,7 @@
 # Flight Delays | Which hour should an airport investigate?
 
+**[Interview walkthrough + line-by-line explanation of the main Python script](INTERVIEW_CODE_WALKTHROUGH.md)**
+
 If an airport team could review just one hour of departures, where should it start? I looked at 336,776 scheduled flights in 2013 and ranked departure hours by total minutes of delay. An early departure can't undo another flight's delay, so I counted only positive minutes.
 
 [How I would explain this in an interview](#my-walkthrough)
