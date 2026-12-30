@@ -1,6 +1,8 @@
-# New York Flight Delays | Operations Planning
+# Flight Delays | Which hour should an airport investigate?
 
 If an airport team could review just one hour of departures, where should it start? I looked at 336,776 scheduled flights in 2013 and ranked departure hours by total minutes of delay. An early departure can't undo another flight's delay, so I counted only positive minutes.
+
+[How I would explain this in an interview](#my-walkthrough)
 
 | Airport | Local scheduled hour | Total delay minutes | At least 15 minutes late | Missing delays |
 | --- | --- | ---: | ---: | ---: |
@@ -54,3 +56,13 @@ python3 flight_delay_prediction.py
 The script reads [nycflights13 flights via Rdatasets](https://vincentarelbundock.github.io/Rdatasets/doc/nycflights13/flights.html). You can also pass a local copy of that CSV as the first argument. These results describe one historical quarter.
 
 [More projects by Pouyan Rezania](https://github.com/pouyanrezania)
+
+## My walkthrough
+
+At Newark I'd give two answers, depending on the team's goal. At 5 pm the airport accumulated the most delay minutes. At 8 pm a bigger share of departures were at least 15 minutes late. Here is how I got there.
+
+I opened the flight records and found 8,255 rows with no departure delay. Calling them on time would lower the rate. I counted them separately in [SQL](windows.sql), grouped flights by scheduled local hour and ranked the groups within each airport. I kept groups with at least 1,000 known departures.
+
+Next I took the 5 pm Newark row back to [pandas](operations.py). There were 8,700 scheduled departures and 298 missing delays. Of the 8,402 remaining flights, 3,103 were late by at least 15 minutes. That's where 36.93% comes from. I repeated that check for every row.
+
+For the forecasting part, I held back the last three months and compared a random forest with the airport median. The median had a smaller error at every airport. I'd use it as a starting point and check weather and incoming aircraft before trying a more complicated model. These historical figures alone can't tell me whether adding staff would help.

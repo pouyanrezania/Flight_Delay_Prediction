@@ -15,6 +15,7 @@ data = data.dropna(subset=columns).copy()
 data["weekday"] = pd.to_datetime(
     dict(year=2013, month=data.month, day=data.day)
 ).dt.weekday
+# Save the last quarter for testing.
 train = data[data.month <= 9]
 test = data[data.month > 9].copy()
 
@@ -26,6 +27,7 @@ def inputs(frame):
 
 
 x = inputs(train)
+# Keep the same route and airline columns in both sets.
 x_test = inputs(test).reindex(columns=x.columns, fill_value=0)
 model = RandomForestRegressor(
     n_estimators=40, max_depth=10, min_samples_leaf=80, random_state=42
