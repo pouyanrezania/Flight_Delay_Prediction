@@ -1,10 +1,10 @@
 # Flight Delays | Which hour should an airport investigate?
 
-**[Project and Code Explain Step by Step](project%20and%20code%20explain%20step%20by%20step.md)**
+**[Step by Step](step%20by%20step.md)**
 
 If an airport team could review just one hour of departures, where should it start? I looked at 336,776 scheduled flights in 2013 and ranked departure hours by total minutes of delay. An early departure can't undo another flight's delay, so I counted only positive minutes.
 
-[Project workflow](project%20and%20code%20explain%20step%20by%20step.md)
+[Step by Step](step%20by%20step.md)
 
 | Airport | Local scheduled hour | Total delay minutes | At least 15 minutes late | Missing delays |
 | --- | --- | ---: | ---: | ---: |
