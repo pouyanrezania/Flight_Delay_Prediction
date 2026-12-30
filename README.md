@@ -2,6 +2,8 @@
 
 I tried to predict departure delays using a flight's schedule and route information. The simplest estimate was the most useful one in my test.
 
+![Departure delays at three New York airports](results.svg)
+
 Across **82,798 flights** in October–December 2013, the departure airport's historical median missed by 14.96 minutes on average. My random forest missed by 20.15 minutes.
 
 | Airport | Test flights | Median error (MAE) | Forest error (MAE) |
@@ -30,3 +32,5 @@ python3 flight_delay_prediction.py
 [Source code](flight_delay_prediction.py) · [Airport results](airports.csv)
 
 The script reads [nycflights13 flights via Rdatasets](https://vincentarelbundock.github.io/Rdatasets/doc/nycflights13/flights.html). You can also pass a local copy of that CSV as the first argument. These results describe one historical quarter.
+
+[More projects by Pouyan Rezania](https://github.com/pouyanrezania)
