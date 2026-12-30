@@ -66,3 +66,11 @@ I opened the flight records and found 8,255 rows with no departure delay. Callin
 Next I took the 5 pm Newark row back to [pandas](operations.py). There were 8,700 scheduled departures and 298 missing delays. Of the 8,402 remaining flights, 3,103 were late by at least 15 minutes. That's where 36.93% comes from. I repeated that check for every row.
 
 For the forecasting part, I held back the last three months and compared a random forest with the airport median. The median had a smaller error at every airport. I'd use it as a starting point and check weather and incoming aircraft before trying a more complicated model. These historical figures alone can't tell me whether adding staff would help.
+
+## What an airport operations team could take from this
+
+The busiest problem hour depends on the goal. At Newark, 5 pm accumulated the most positive delay minutes among qualifying hours, while 8 pm had a higher share of flights at least 15 minutes late. I would show both measures before recommending where to investigate. These records alone cannot show whether extra staff, a schedule change or a different aircraft assignment would reduce delays.
+
+## How I would explain this project in an interview
+
+I first built an operations report rather than jumping straight to prediction. I kept missing delay values separate from on-time flights, grouped departures by scheduled hour and verified the rankings in both SQL and pandas. Then I compared a random forest against a simple airport-median baseline using later months as the test period. The baseline had lower absolute error at all three airports. I would report that result rather than claim the more complex model was better, and I would explore information available before departure in a follow-up.
