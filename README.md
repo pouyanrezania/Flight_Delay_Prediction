@@ -1,4 +1,24 @@
-# Flight Delay Analysis | New York Airports
+# New York Flight Delays | Operations Planning
+
+If an airport team could review just one hour of departures, where should it start? I looked at 336,776 scheduled flights in 2013 and ranked departure hours by total minutes of delay. An early departure can't undo another flight's delay, so I counted only positive minutes.
+
+| Airport | Local scheduled hour | Total delay minutes | At least 15 minutes late | Missing delays |
+| --- | --- | ---: | ---: | ---: |
+| Newark | 5–6 pm | 226,578 | 36.93% | 298 |
+| JFK | 7–8 pm | 202,852 | 33.05% | 326 |
+| LaGuardia | 7–8 pm | 163,539 | 32.07% | 307 |
+
+I'd start with 5 pm at Newark for total minutes. If the goal were to reduce the share of delayed flights, I'd also check 8 pm. That hour had fewer total minutes but a higher late rate of 40.98%. I would check weather and route mix before recommending a staffing change.
+
+## Build the operations report
+
+Run `python3 operations.py` with pandas installed or add a local flights.csv path. [Python checks](operations.py) · [SQL ranking](windows.sql) · [All qualifying hours](windows.csv)
+
+1. I kept all 8,255 missing delays visible in the input checks and excluded them from the rate denominator.
+2. I used a minimum of 1,000 observed departures per airport and hour to avoid ranking tiny groups. This excluded 2,267 scheduled flights, including some with missing delays.
+3. I ranked hours within each airport with ROW_NUMBER and cross-checked counts and minutes with pandas. The full-year report is separate from the forecast test below.
+
+## Could a model predict the delay?
 
 I tried to predict departure delays using a flight's schedule and route information. The simplest estimate was the most useful one in my test.
 
